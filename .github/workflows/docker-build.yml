@@ -3,7 +3,7 @@ name: Build and Publish Docker Package
 on:
   workflow_dispatch:
   push:
-    branches: [ "main" ]
+    branches: [ "master" ]
     paths:
       - Dockerfile.in
       - update-dockerfile.py
@@ -43,7 +43,6 @@ jobs:
           registry: ghcr.io
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
-
 
       - name: Build and push Docker image
         uses: docker/build-push-action@v7
