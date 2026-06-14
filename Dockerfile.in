@@ -1,0 +1,13 @@
+FROM alpine:3.24
+
+RUN wget "{sc_url}" \
+ && echo "{sc_digest}  {sc_name}" | sha256sum -c - \
+ && chmod +x "{sc_name}" \
+ && mv "{sc_name}" "/usr/local/bin/{sc_name}" \
+ && ln -s "/usr/local/bin/{sc_name}" /usr/local/bin/sc_name
+
+VOLUME /config
+VOLUME /export
+
+ENTRYPOINT ["sc_name"]
+CMD ["/config/crontab"]
