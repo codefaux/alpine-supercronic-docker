@@ -1,0 +1,19 @@
+name: supercronic
+services:
+    supercronic:
+        volumes:
+            - <host/path/to/crontab>:/config
+            # add other paths ie export paths
+        image: cethy/alpine-supercronic:v1.0
+        command: <crontab_name>
+
+# eg. with /docker/supercronic/config/crontab, scripts run from /scripts in /docker/supercronic/scripts, exporting output to /export
+# name: supercronic
+# services:
+#     supercronic:
+#         volumes:
+#             - /docker/supercronic/config:/config
+#             - /docker/supercronic/scripts:/scripts
+#             - /docker/export:/export
+#         image: cethy/alpine-supercronic:v1.0
+#         command: /config/crontab
